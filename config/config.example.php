@@ -20,7 +20,12 @@ return [
     ],
     'app' => [
         'env'      => 'development', // 'development' or 'production'
-        'base_url' => '',            // Leave empty for auto-detection or set e.g. 'http://localhost/LOVE-SHACK'
+        'base_url' => 'http://localhost:8000', // Local base URL or production domain
         'site_name'=> 'The Love Shack Aruba',
-    ]
+        ],
+    'google_oauth' => [
+        'GOOGLE_CLIENT_ID'     => 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com',
+        'GOOGLE_CLIENT_SECRET' => 'YOUR_GOOGLE_CLIENT_SECRET',
+        'GOOGLE_REDIRECT_URI'  => 'http://localhost:8000/admin/oauth-callback.php',
+    ],
 ];
