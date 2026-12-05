@@ -187,6 +187,7 @@ INSERT INTO `amenities` (`property_id`, `category`, `name`, `description`, `is_p
 -- ----------------------------------------------------------------------------
 -- 6. Table: reviews
 -- ----------------------------------------------------------------------------
+
 CREATE TABLE `reviews` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
   `property_id` INT NOT NULL,
@@ -383,7 +384,8 @@ CREATE TABLE `admin_users` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
   `username` VARCHAR(64) NOT NULL UNIQUE,
   `email` VARCHAR(128) NOT NULL UNIQUE,
-  `password_hash` VARCHAR(255) NOT NULL,
+  `google_sub` VARCHAR(64) NULL UNIQUE,
+  `password_hash` VARCHAR(255) NULL DEFAULT NULL,
   `full_name` VARCHAR(128) NOT NULL,
   `role` VARCHAR(32) NOT NULL DEFAULT 'admin',
   `is_active` TINYINT(1) NOT NULL DEFAULT 1,
@@ -391,9 +393,8 @@ CREATE TABLE `admin_users` (
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Initial default administrator:
--- Username: admin
--- Password default: LoveShack2026! (hashed with BCRYPT)
--- NOTE: In production or upon first login, the administrator must change their credentials via /admin/setup.php or profile.
-INSERT INTO `admin_users` (`id`, `username`, `email`, `password_hash`, `full_name`, `role`) VALUES
-(1, 'admin', 'admin@loveshackaruba.com', '$2y$10$w6lK.wV5u6qYj31zPjWdKuvqV7mPz5q4Z8H.u5L6xTj9eQk6D6E.m', 'Love Shack Concierge Administrator', 'admin');
+-- Initial approved administrator placeholder for Google OAuth 2.0:
+-- Update `email` to the authorized administrator's verified Google email address
+-- before first sign-in. `google_sub` binds automatically on first verified login.
+INSERT INTO `admin_users` (`id`, `username`, `email`, `google_sub`, `password_hash`, `full_name`, `role`) VALUES
+(1, 'admin', 'admin@loveshackaruba.com', NULL, NULL, 'Love Shack Concierge Administrator', 'admin');
